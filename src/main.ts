@@ -9,7 +9,7 @@ const TICK_MS = 60_000;
 
 async function main(): Promise<void> {
   const env = loadEnv(process.env);
-  const config = loadConfig(join(env.dataDir, 'config.json'), process.env);
+  const config = loadConfig(join(env.dataDir, 'config.json'));
   const now = () => new Date();
   const service = new InvoiceService({
     dataDir: env.dataDir,

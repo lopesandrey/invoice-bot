@@ -19,8 +19,7 @@ export interface Env {
   dataDir: string;
 }
 
-// The recipient and the default item come from the environment; the rest from the JSON file.
-export function loadConfig(path: string, source: NodeJS.ProcessEnv): AppConfig {
+export function loadConfig(path: string): AppConfig {
   let raw: any;
   try {
     raw = JSON.parse(readFileSync(path, 'utf8'));
@@ -36,6 +35,8 @@ export function loadConfig(path: string, source: NodeJS.ProcessEnv): AppConfig {
   const lines = (value: unknown, field: string): string[] =>
     Array.isArray(value) && value.length > 0 ? value.map((line) => text(line, field)) : fail(field);
 
+  const quantity = raw?.defaultItem?.quantity;
+
   return {
     issuer: lines(raw?.issuer, 'issuer'),
     issuedTo: lines(raw?.issuedTo, 'issuedTo'),
@@ -45,32 +46,25 @@ export function loadConfig(path: string, source: NodeJS.ProcessEnv): AppConfig {
       phone: text(raw?.contact?.phone, 'contact.phone'),
     },
     email: {
-      to: requireEnv(source, 'INVOICE_TO'),
+      to: text(raw?.email?.to, 'email.to'),
       senderName: text(raw?.email?.senderName, 'email.senderName'),
       body: text(raw?.email?.body, 'email.body'),
     },
     defaultItem: {
-      description: requireEnv(source, 'ITEM_DESCRIPTION'),
-      unitPriceCents: readPrice(source, 'ITEM_PRICE'),
-      quantity: 1,
+      description: text(raw?.defaultItem?.description, 'defaultItem.description'),
+      unitPriceCents:
+        parseMoney(text(raw?.defaultItem?.unitPrice, 'defaultItem.unitPrice')) ?? fail('defaultItem.unitPrice'),
+      quantity: Number.isInteger(quantity) && quantity > 0 ? quantity : fail('defaultItem.quantity'),
     },
   };
 }
 
-function requireEnv(source: NodeJS.ProcessEnv, name: string): string {
-  const value = source[name]?.trim();
-  if (!value) throw new Error(`Missing environment variable ${name}`);
-  return value;
-}
-
-function readPrice(source: NodeJS.ProcessEnv, name: string): number {
-  const cents = parseMoney(requireEnv(source, name));
-  if (cents === null) throw new Error(`${name} must look like 1000 or 1000,00, without thousands separators`);
-  return cents;
-}
-
 export function loadEnv(source: NodeJS.ProcessEnv): Env {
-  const required = (name: string) => requireEnv(source, name);
+  const required = (name: string): string => {
+    const value = source[name]?.trim();
+    if (!value) throw new Error(`Missing environment variable ${name}`);
+    return value;
+  };
 
   const telegramToken = required('TELEGRAM_BOT_TOKEN');
   const chatId = Number(required('TELEGRAM_CHAT_ID'));

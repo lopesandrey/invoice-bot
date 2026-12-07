@@ -11,7 +11,9 @@
   ],
   "contact": { "email": "you@example.com", "phone": "+00 00 000000000" },
   "email": {
+    "to": "client@example.com",
     "senderName": "Your Name",
     "body": "Hello,\n\nPlease find attached invoice {number} for {referenceMonth}.\nTotal: {total}\nDue date: {dueDate}\n\nBest regards,\n{senderName}"
-  }
+  },
+  "defaultItem": { "description": "Software Development", "unitPrice": "1000,00", "quantity": 1 }
 }

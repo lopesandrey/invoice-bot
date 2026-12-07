@@ -1,5 +1,5 @@
 // Renders a sample invoice to compare the layout by eye.
-// Usage: npx tsx --env-file=.env scripts/render-sample.ts <config.json> <output.pdf>
+// Usage: npx tsx scripts/render-sample.ts <config.json> <output.pdf>
 import { writeFileSync } from 'node:fs';
 import { loadConfig } from '../src/config.js';
 import { renderInvoice } from '../src/pdf.js';
@@ -7,7 +7,7 @@ import { renderInvoice } from '../src/pdf.js';
 const [configPath, outputPath] = process.argv.slice(2);
 if (!configPath || !outputPath) throw new Error('Usage: render-sample.ts <config.json> <output.pdf>');
 
-const config = loadConfig(configPath, process.env);
+const config = loadConfig(configPath);
 writeFileSync(
   outputPath,
   await renderInvoice({

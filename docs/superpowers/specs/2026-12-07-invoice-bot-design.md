@@ -66,7 +66,7 @@ configuration.
 ## Email
 
 - From the owner's business Gmail account (`GMAIL_USER`) to the client
-  (`INVOICE_TO`), with the PDF attached.
+  (`email.to` in configuration), with the PDF attached.
 - The same address is the e-mail shown in the invoice's CONTACT INFORMATION.
 - Subject: `Invoice - december/2026`
 - Body (proposed, editable in configuration):
@@ -138,8 +138,8 @@ Commands:
 
 | What | Where | In git |
 |---|---|---|
-| Telegram token, chat ID, Gmail user, app password, recipient, default item | `.env` | No |
-| Issuer, client, payment details, contact, email text | `data/config.json` | No |
+| Telegram token, chat ID, Gmail user, app password | `.env` | No |
+| Issuer, client, payment details, contact, recipient, default item, email text | `data/config.json` | No |
 | Next number, month status, draft, history | `data/state.json`, written atomically | No |
 | Sent PDFs | `data/invoices/` | No |
 | Examples with fake data | `.env.example`, `config.example.json` | Yes |

@@ -12,26 +12,22 @@ function temp(content: unknown): string {
   return path;
 }
 
-const item = { INVOICE_TO: 'client@example.com', ITEM_DESCRIPTION: 'Consulting', ITEM_PRICE: '1000,00' };
-
-test('recipient and default item come from the environment', () => {
-  const loaded = loadConfig('config.example.json', item);
+test('example config loads', () => {
+  const loaded = loadConfig('config.example.json');
   expect(loaded.email.to).toBe('client@example.com');
-  expect(loaded.defaultItem).toEqual({ description: 'Consulting', unitPriceCents: 100000, quantity: 1 });
+  expect(loaded.defaultItem).toEqual({ description: 'Software Development', unitPriceCents: 100000, quantity: 1 });
 });
 
 test('missing field is named', () => {
   const broken = example();
-  delete broken.email.senderName;
-  expect(() => loadConfig(temp(broken), item)).toThrow('email.senderName');
-});
-
-test.each(['INVOICE_TO', 'ITEM_DESCRIPTION', 'ITEM_PRICE'])('missing %s is named', (name) => {
-  expect(() => loadConfig('config.example.json', { ...item, [name]: '' })).toThrow(name);
+  delete broken.email.to;
+  expect(() => loadConfig(temp(broken))).toThrow('email.to');
 });
 
 test('unreadable price is refused', () => {
-  expect(() => loadConfig('config.example.json', { ...item, ITEM_PRICE: '1.000' })).toThrow('ITEM_PRICE');
+  const broken = example();
+  broken.defaultItem.unitPrice = '1.000';
+  expect(() => loadConfig(temp(broken))).toThrow('defaultItem.unitPrice');
 });
 
 const env = {

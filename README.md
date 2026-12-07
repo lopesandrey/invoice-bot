@@ -15,9 +15,9 @@ the PDF and emails it from your Gmail account after you approve a preview.
    mkdir -p data
    cp config.example.json data/config.json   # skip if data/config.json already exists
    ```
-   Fill in both. `.env` holds the credentials, the recipient (`INVOICE_TO`) and the
-   default item (`ITEM_DESCRIPTION`, `ITEM_PRICE`). `data/config.json` holds the
-   issuer, client, payment and contact blocks and the email text.
+   Fill in both. `.env` holds the credentials. `data/config.json` holds everything
+   about the invoice: issuer, client, payment and contact blocks, recipient, email
+   text and the default item (no thousands separators in the price).
 4. **Chat ID.** Start the bot with `TELEGRAM_CHAT_ID=0`, send your bot any
    message, and copy the number from the log line
    `Ignored message from chat <id>`. Put it in `.env` and restart.
@@ -26,9 +26,9 @@ the PDF and emails it from your Gmail account after you approve a preview.
 
 Test with your own address before the client sees anything:
 
-1. Set `INVOICE_TO` in `.env` to your own address.
+1. Set `email.to` in `data/config.json` to your own address.
 2. Start the bot, send `/invoice`, approve, and check the email and PDF.
-3. Set `INVOICE_TO` to the client, delete `data/state.json` and `data/invoices/`
+3. Set `email.to` to the client, delete `data/state.json` and `data/invoices/`
    (so the test does not count), and restart.
 
 ## Running
