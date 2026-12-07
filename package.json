@@ -1,0 +1,28 @@
+{
+  "name": "invoice-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "tsx --env-file=.env src/main.ts"
+  },
+  "dependencies": {
+    "@fontsource/open-sans": "5.3.1",
+    "grammy": "1.48.0",
+    "nodemailer": "10.6.4",
+    "pdfkit": "0.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pdfkit": "0.17.7",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "unpdf": "3.0.0",
+    "vitest": "5.1.2"
+  }
+}

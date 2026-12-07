@@ -1,0 +1,5 @@
+.env
+data/
+*.pdf
+node_modules/
+dist/

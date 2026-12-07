@@ -1,0 +1,17 @@
+{
+  "issuer": ["YOUR COMPANY LTDA", "00.000.000/0001-00", "STREET, NUMBER, CITY - STATE"],
+  "issuedTo": ["Client Company LTDA", "11.111.111/0001-11", "Street, Number, City - State"],
+  "paymentDetails": [
+    "Account type: Checking",
+    "Account holder’s name: YOUR COMPANY LTDA",
+    "Account number: 000000000000",
+    "Routing number: 000000000",
+    "Bank name: Example Bank",
+    "Address: 1 Example Road, Example City"
+  ],
+  "contact": { "email": "you@example.com", "phone": "+00 00 000000000" },
+  "email": {
+    "senderName": "Your Name",
+    "body": "Hello,\n\nPlease find attached invoice {number} for {referenceMonth}.\nTotal: {total}\nDue date: {dueDate}\n\nBest regards,\n{senderName}"
+  }
+}
